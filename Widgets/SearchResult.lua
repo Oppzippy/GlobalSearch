@@ -123,7 +123,8 @@ do
 		-- https://github.com/BigWigsMods/WoWUI/blob/86aa39f0d7aa7b8a572b644d12581de3582707d0/AddOns/Blizzard_FrameXML/Mainline/SecureTemplates.lua#L643
 		frame:SetAttribute("pressAndHoldAction", "1")
 		-- classic should use the normal type attribute, retail should use the pressAndHold release one
-		local typeSuffix = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE and "release" or ""
+		local typeSuffix = (WOW_PROJECT_ID == WOW_PROJECT_MAINLINE or WOW_PROJECT_ID == WOW_PROJECT_CAMELOT) and
+			"release" or ""
 
 		frame:HookScript("OnClick", onClick)
 
